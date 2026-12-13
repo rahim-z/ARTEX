@@ -392,13 +392,9 @@ func shutdownContext(signalCtx context.Context) (context.Context, context.Cancel
 
 // envBool reads a boolean environment variable, or def when it is unset or not a
 // boolean.
-func envBool(name string, def bool) bool {
-	v, err := strconv.ParseBool(strings.TrimSpace(os.Getenv(name)))
-	if err != nil {
-		return def
-	}
-	return v
-}
+func envBool(name string, def bool) bool { 
+	v, err := strconv.ParseBool(strings.TrimSpace(os.Getenv(name)));
+	return err == nil && v || (err != nil && def) }
 
 // runExportEgressGuardScope prints the egress-guard allowlist derived from the
 // operator-approved task scope. Nothing is written to out unless the whole
